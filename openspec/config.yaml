@@ -1,0 +1,48 @@
+schema: spec-test-driven
+
+context: |
+  ## 前端（client/）
+  框架：@umijs/max + React 18 + TypeScript
+  UI 组件：Ant Design + @ant-design/pro-components
+  包管理：pnpm
+  代码规范：@tencent/eslint-config-tencent
+  测试框架：Jest + @testing-library/react
+  测试命令：pnpm test
+  命名规范：组件 PascalCase，hooks useXxx，工具函数 camelCase
+
+  ## BFF（api/）
+  框架：NestJS + TypeScript
+  包管理：pnpm
+  测试框架：Jest
+  测试命令：pnpm test
+  命名规范：类 PascalCase，方法 camelCase，文件 kebab-case
+
+  ## 后端（server/）
+  语言：Go 1.21
+  RPC 框架：tRPC-Go
+  ORM：GORM v2
+  数据库：MySQL 8.0 + Redis
+  测试框架：testing + testify + golang/mock
+  测试命令：go test ./...
+  命名规范：导出符号 PascalCase，包内符号 camelCase，文件 snake_case
+  代码规范：导出函数必须有注释；错误必须包含上下文（fmt.Errorf("xxx: %w", err)）
+  所有生产代码必须有对应的测试。
+
+rules:
+  proposal:
+    - 用 WHEN/THEN 格式列出每一个可测试行为
+    - 不要描述实现细节
+  specs:
+    - 每个场景使用 GIVEN/WHEN/THEN 格式
+    - 每个场景必须可独立测试
+  design:
+    - 必须指定精确的测试文件路径
+    - 必须指定每个文件的测试策略
+  tasks:
+    - 必须使用 checkbox 格式 "- [ ]"
+    - 每个任务是且仅是一个 TDD 阶段（RED / GREEN / REFACTOR）
+    - 任务严格交替 RED → GREEN →（可选 REFACTOR）
+    - GREEN 任务必须引用对应的 RED 任务
+  plans:
+    - 每个计划步骤精确对应一个任务
+    - 必须指定验证命令和预期证据
